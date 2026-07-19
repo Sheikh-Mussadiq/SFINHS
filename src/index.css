@@ -1,0 +1,90 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Warm humanist palette — desert earth tones with Islamic green + gold */
+  --primary: #1a4d3a;        /* deep Islamic green */
+  --primary-light: #2d6b52;
+  --primary-dark: #0f3328;
+  --secondary: #6b8e4e;      /* olive */
+  --accent: #c9a961;         /* warm gold */
+  --accent-warm: #b85c3c;    /* terracotta — secondary warm accent */
+  --background: #f7f2e8;     /* warm sand */
+  --surface: #ede5d3;        /* lighter sand */
+  --surface-deep: #e0d5bd;   /* deeper sand */
+  --text: #2a1f15;           /* deep warm brown ink */
+  --ink: #2a1f15;
+  --muted: #6b5d4f;          /* warm muted brown */
+  --rule: #d4c9b0;           /* warm hairline */
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+section[id],
+footer[id] {
+  scroll-margin-top: 90px;
+}
+
+body {
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--background);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Fraunces", ui-serif, Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--accent);
+}
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 999px; }
+
+@layer components {
+  .container-px {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+  .section-py {
+    @apply py-20 md:py-28 lg:py-36;
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(120deg, var(--primary), var(--secondary));
+  }
+  .rule { border-color: var(--rule); }
+}
+
+@layer utilities {
+  .bg-grid { background-size: 56px 56px; }
+  /* Warm golden-hour grading for photography */
+  .grade-warm {
+    filter: sepia(0.25) saturate(1.15) contrast(1.03) brightness(1.02) hue-rotate(-8deg);
+  }
+  .grade-warm-deep {
+    filter: sepia(0.4) saturate(1.2) contrast(1.05) brightness(0.95) hue-rotate(-12deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
